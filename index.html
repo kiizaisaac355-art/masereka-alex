@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masereka Electronics and Hardware | Ruborogota Trading Center, Isingiro West, Western Uganda</title>
+<meta name="description" content="Masereka Electronics and Hardware by Masereka Alex in Ruborogota Trading Center, Isingiro West, Western Uganda. Phones, TVs, solar, cement, iron sheets, paint, tools. Order on WhatsApp 0753346889">
+<meta name="keywords" content="Masereka Electronics and Hardware, Masereka Alex, Ruborogota Trading Center, Isingiro West hardware, electronics Isingiro">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#fffaf3;color:#222;padding-top:200px}
+a{color:inherit;text-decoration:none}
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(90deg,#0b1de4,#6763d19a);color:#fff;padding:14px 12px 10px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+header h1{font-size:32px}header h1 span{background:#fff;color:#1804fa;padding:2px 12px;border-radius:12px}
+header p{font-size:13px;margin-top:5px}header .pill{display:inline-block;background:#fff;color:#d946ef;padding:4px 12px;border-radius:20px;font-weight:900;font-size:12px;margin-top:6px}
+nav{position:fixed;top:147px;left:0;right:0;z-index:999;background:linear-gradient(90deg,#fff,#fef3c7,#fde68a,#fff);padding:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;box-shadow:0 4px 15px rgba(0,0,0,.15);border-bottom:3px solid #f59e0b}
+nav button{border:none;padding:11px 16px;border-radius:10px;cursor:pointer;font-weight:900;background:linear-gradient(90deg,#ed07ca);color:#fff;font-size:13px}
+nav button.active,nav button:hover{background:linear-gradient(90deg,#f59e0b,#ff2882);transform:scale(1.05)}
+.page{display:none;max-width:1150px;margin:auto;padding:15px}.page.active{display:block}
+.hero{border-radius:20px;overflow:hidden;min-height:380px;background:url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1200') center/cover;display:flex;align-items:flex-end}
+.hero div{width:100%;background:linear-gradient(transparent,rgba(15,118,110,.96));padding:28px;color:#fff}.hero h2{font-size:30px}
+.btn{display:inline-block;background:linear-gradient(90deg,#f59e0b,#ff2882);color:#fff;padding:14px 22px;border-radius:12px;font-weight:900;margin:6px 6px 0 0;border:0;cursor:pointer}
+.btn-green{background:linear-gradient(90deg,#16a34a,#25D366)}.btn-white{background:#fff;color:#d946ef}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}.stat{flex:1;min-width:140px;background:#fff;border-radius:15px;padding:16px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.08);border-top:5px solid #f59e0b}.stat b{font-size:24px}
+.section-title{text-align:center;background:linear-gradient(90deg,#0f766e,#f59e0b,#d946ef);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:28px 0 8px;font-size:28px}.sub{text-align:center;color:#777;margin-bottom:15px}
+.grid{display:flex;flex-wrap:wrap;gap:15px;justify-content:center}.card{background:#fff;border-radius:18px;overflow:hidden;width:340px;max-width:100%;box-shadow:0 5px 18px rgba(0,0,0,.1);border:1px solid #ffe4b5}.card img{width:100%;height:210px;object-fit:cover}.card div{padding:16px}.card h3{margin-bottom:8px;color:#0f766e}.card p{color:#555;line-height:1.6;font-size:14px}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:900;margin:4px 2px;color:#fff}.fin{background:linear-gradient(90deg,#16a34a,#0f766e)}.half{background:linear-gradient(90deg,#f59e0b,#ff2882)}.soon{background:linear-gradient(90deg,#d946ef,#3832f0)}
+.price{font-size:22px;font-weight:900;color:#d946ef;margin:8px 0}
+input,select,textarea{width:100%;padding:13px;border:2px solid #fde68a;border-radius:10px;margin:6px 0}
+.about{background:#fff;border-radius:20px;padding:20px;margin:15px 0;box-shadow:0 5px 15px rgba(0,0,0,.08);border:1px solid #ffe4b5}.about p{line-height:1.7;color:#555}
+.contact-box{background:linear-gradient(135deg,#02fae5,#d946ef);color:#fff;border-radius:20px;padding:26px;text-align:center;line-height:1.9}
+.gallery{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.gallery-item{width:250px;max-width:48%;border-radius:16px;overflow:hidden;position:relative;cursor:pointer}.gallery-item img{width:100%;height:180px;object-fit:cover}.gallery-item p{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(60,0,60,.75));color:#fff;padding:25px 10px 8px;font-size:13px;font-weight:700}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(40,0,40,.92);z-index:2000;justify-content:center;align-items:center;flex-direction:column}.lightbox img{max-width:95%;max-height:80%;border-radius:12px}.lightbox p{color:#fff;margin-top:12px}.lightbox span{position:absolute;top:15px;right:20px;color:#fff;font-size:35px;cursor:pointer}
+.slider-wrap{max-width:900px;margin:20px auto;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.18)}.slider{position:relative;width:100%;height:380px;overflow:hidden}.slide{position:absolute;inset:0;opacity:0;transition:.6s}.slide.active{opacity:1}.slide img{width:100%;height:100%;object-fit:cover}.slide p{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(60,0,60,.8));color:#fff;padding:40px 15px 15px;font-weight:800}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:linear-gradient(90deg,#f59e0b,#d946ef);color:#fff;border:none;width:45px;height:45px;border-radius:50%;font-size:20px;cursor:pointer;z-index:2}.prev{left:12px}.next{right:12px}.slider-dots{text-align:center;padding:12px;background:#fff}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#fde68a;margin:0 4px;cursor:pointer}.dot.active{background:#d946ef;transform:scale(1.3)}
+.testi{background:#fff;border-radius:16px;padding:16px;margin:10px 0;border-left:5px solid #f59e0b}
+.float-wa{position:fixed;right:16px;bottom:16px;z-index:1001;background:linear-gradient(90deg,#16a34a,#25D366);color:#fff;padding:15px 18px;border-radius:50px;font-weight:900}
+footer{background:linear-gradient(90deg,#0c1ff4,#f032b7);color:#fff;padding:35px 15px 20px;text-align:center;margin-top:30px}footer a{background:#fff;color:#0f766e;padding:6px 14px;border-radius:20px;font-weight:800;display:inline-block;margin:4px}
+@media(max-width:600px){body{padding-top:210px}nav{top:138px}header h1{font-size:22px}.slider{height:230px}}
+</style></head><body>
+<header><h1>MASEREKA ALEX <span>ELECTRONICS & HARDWARE</span></h1><p>⚡ ELECTRONICS • 🔧 HARDWARE • RUBOROGOTA, ISINGIRO WEST 🇺🇬</p><p>📍 RUBOROGOTA TRADING CENTER, ISINGIRO WEST, WESTERN UGANDA • 📞 0753346889 • OPEN MON-SUN 7:30AM-9:30PM</p><span class="pill">✨ Genuine Products • Fair Prices • Fast Delivery ✨</span></header>
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠 HOME</button>
+<button onclick="showPage('electronics',this)">⚡ ELECTRONICS</button>
+<button onclick="showPage('hardware',this)">🔧 HARDWARE</button>
+<button onclick="showPage('shop',this)">🛒 SHOP</button>
+<button onclick="showPage('services',this)">🚚 SERVICES</button>
+<button onclick="showPage('about',this)">👑 ABOUT</button>
+<button onclick="showPage('order',this)">📝 ORDER NOW</button>
+<button onclick="showPage('contact',this)">📞 CONTACT</button>
+</nav>
+
+<div id="home" class="page active">
+<div class="hero"><div><span class="badge fin">🔥 RUBOROGOTA • ISINGIRO WEST • 2026</span><h2>Electronics + Hardware<br>In ONE Shop, ONE Price, ONE Visit! ✨</h2><p>Phones • TVs • Solar • Fridges • Cement • Iron Sheets • Paint • Tools • Building Materials</p><button class="btn" onclick="showPage('shop',document.querySelectorAll('nav button')[3])">🛒 SEE PRICES</button><button class="btn btn-green" onclick="bookWA('Hello Masereka, I want to order')">💬 ORDER ON WHATSAPP</button><button class="btn btn-white" onclick="showPage('order',document.querySelectorAll('nav button')[6])">📝 MAKE AN ORDER</button></div></div>
+<div class="stats"><div class="stat"><b>500+</b><br>Products In Stock</div><div class="stat"><b>2-in-1</b><br>Electronics + Hardware</div><div class="stat"><b>Same Day</b><br>Delivery Ruborogota</div><div class="stat"><b>100%</b><br>Genuine Products</div></div>
+<h2 class="section-title">⚡🔧 What We Sell</h2><p class="sub">Tap a category</p>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800"><div><span class="badge fin">ELECTRONICS</span><h3>PHONES, TVs & SOLAR</h3><p>Smartphones, TVs, solar panels, batteries, fridges, radios & accessories. Genuine with warranty.</p><button class="btn" onclick="showPage('electronics',document.querySelectorAll('nav button')[1])">View Electronics →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800"><div><span class="badge half">HARDWARE</span><h3>CEMENT, IRON SHEETS & BUILDING</h3><p>Cement, iron sheets, timber, paint, nails, pipes, tanks & all building materials.</p><button class="btn" onclick="showPage('hardware',document.querySelectorAll('nav button')[2])">View Hardware →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=800"><div><span class="badge soon">TOOLS & HOME</span><h3>TOOLS, WIRING & HOME ITEMS</h3><p>Power tools, cables, bulbs, sockets, cookers, kettles, fans & home essentials.</p><button class="btn" onclick="showPage('shop',document.querySelectorAll('nav button')[3])">Shop All →</button></div></div>
+</div>
+<h2 class="section-title">📸 Our Shop — Gallery</h2><p class="sub">Tap any photo to see it big</p>
+<div class="gallery">
+<div class="gallery-item" onclick="openPhoto(this)"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=800"><p>⚡ Electronics Section</p></div>
+<div class="gallery-item" onclick="openPhoto(this)"><img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=800"><p>📱 Phones & Accessories</p></div>
+<div class="gallery-item" onclick="openPhoto(this)"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800"><p>☀️ Solar Power</p></div>
+<div class="gallery-item" onclick="openPhoto(this)"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800"><p>🔧 Hardware & Building</p></div>
+</div>
+<div id="lightbox" class="lightbox" onclick="closePhoto()"><span>×</span><img id="lightboxImg" src=""><p id="lightboxText"></p></div>
+<h2 class="section-title">🎞️ Featured — Slider</h2>
+<div class="slider-wrap"><div class="slider" id="mySlider">
+<div class="slide active"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1000"><p>⚡ Electronics — Phones, TVs, Solar</p></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1000"><p>🔧 Hardware — Cement, Iron Sheets, Timber</p></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=1000"><p>📱 Phones & Accessories — Genuine</p></div>
+<button class="slider-btn prev" onclick="changeSlide(-1)">‹</button><button class="slider-btn next" onclick="changeSlide(1)">›</button>
+</div><div class="slider-dots" id="sliderDots"></div></div>
+<h2 class="section-title">⭐ What Customers Say</h2>
+<div class="testi"><b>“I bought cement and iron sheets here, price was fair and they delivered same day.”</b><br><small>— Builder, Ruborogota</small></div>
+<div class="testi"><b>“I got a genuine phone with warranty. They even helped me set it up.”</b><br><small>— Customer, Isingiro West</small></div>
+<h2 class="section-title">🛒 Quick Order — Best Sellers</h2>
+<div class="grid">
+<div class="card"><div><h3>📱 Smartphones</h3><div class="price">From UGX 250,000</div><button class="btn btn-green" onclick="bookWA('I want a Smartphone')">Order →</button></div></div>
+<div class="card"><div><h3>🏗️ Cement (50kg)</h3><div class="price">Ask For Today Price</div><button class="btn btn-green" onclick="bookWA('I want Cement')">Order →</button></div></div>
+<div class="card"><div><h3>☀️ Solar Kit</h3><div class="price">From UGX 350,000</div><button class="btn btn-green" onclick="bookWA('I want a Solar Kit')">Order →</button></div></div>
+</div>
+</div>
+
+<div id="electronics" class="page">
+<h2 class="section-title">⚡ Electronics</h2><p class="sub">Genuine • Warranty • Call 0753346889</p>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800"><div><span class="badge fin">IN STOCK</span><h3>SMARTPHONES</h3><p>Samsung, Tecno, Infinix, Itel, Redmi.</p><div class="price">From UGX 250,000</div><button class="btn btn-green" onclick="bookWA('I want a Smartphone')">Order →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800"><div><span class="badge fin">IN STOCK</span><h3>FLAT-SCREEN TVs</h3><p>32 to 65 inch Smart TVs.</p><div class="price">From UGX 550,000</div><button class="btn btn-green" onclick="bookWA('I want a TV')">Order →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800"><div><span class="badge half">SOLAR</span><h3>SOLAR PANELS & BATTERIES</h3><p>Panels, batteries, inverters.</p><div class="price">From UGX 350,000</div><button class="btn btn-green" onclick="bookWA('I want Solar')">Order →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=800"><div><span class="badge fin">IN STOCK</span><h3>FRIDGES & FREEZERS</h3><p>Hisense, Von, LG.</p><div class="price">From UGX 650,000</div><button class="btn btn-green" onclick="bookWA('I want a Fridge')">Order →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800"><div><span class="badge fin">IN STOCK</span><h3>ACCESSORIES</h3><p>Chargers, earphones, covers, power banks, speakers.</p><div class="price">From UGX 10,000</div><button class="btn btn-green" onclick="bookWA('I want Accessories')">Order →</button></div></div>
+</div></div>
+
+<div id="hardware" class="page">
+<h2 class="section-title">🔧 Hardware & Building Materials</h2><p class="sub">Build From Foundation To Roof</p>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800"><div><span class="badge fin">IN STOCK</span><h3>CEMENT & SAND</h3><p>Hima & Tororo cement, sand, aggregates. Delivery to site.</p><div class="price">Ask For Today Price</div><button class="btn btn-green" onclick="bookWA('I want Cement')">Order →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800"><div><span class="badge fin">IN STOCK</span><h3>IRON SHEETS & ROOFING</h3><p>Versatile, nails, ridges, timber.</p><div class="price">From UGX 45,000</div><button class="btn btn-green" onclick="bookWA('I want Iron Sheets')">Order →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=800"><div><span class="badge half">PAINT</span><h3>PAINT, VARNISH & PUTTY</h3><p>Plascon, Sadolin, all colours.</p><div class="price">From UGX 35,000</div><button class="btn btn-green" onclick="bookWA('I want Paint')">Order →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800"><div><span class="badge fin">IN STOCK</span><h3>TOOLS & MACHINES</h3><p>Drills, grinders, hammers, wheelbarrows.</p><div class="price">From UGX 15,000</div><button class="btn btn-green" onclick="bookWA('I want Tools')">Order →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=800"><div><span class="badge fin">IN STOCK</span><h3>PIPES, TANKS & PLUMBING</h3><p>PVC pipes, water tanks, taps.</p><div class="price">From UGX 20,000</div><button class="btn btn-green" onclick="bookWA('I want Pipes / Tank')">Order →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800"><div><span class="badge fin">IN STOCK</span><h3>ELECTRICALS / WIRING</h3><p>Cables, bulbs, sockets, switches, breakers.</p><div class="price">From UGX 5,000</div><button class="btn btn-green" onclick="bookWA('I want Wiring Materials')">Order →</button></div></div>
+</div></div>
+
+<div id="shop" class="page">
+<h2 class="section-title">🛒 Shop / Price List</h2><p class="sub">Tap Order to confirm today's price on WhatsApp 0753346889</p>
+<div class="about"><div><h3>💡 HOW TO ORDER IN 1 MINUTE</h3><p>1. Tap Order on WhatsApp<br>2. Tell us what you want + location<br>3. We confirm price + delivery<br>4. Pay Cash / Mobile Money / Bank<br>5. We deliver to Ruborogota, Isingiro, Mbarara</p></div></div>
+<div class="grid">
+<div class="card"><div><h3>📱 Phone</h3><div class="price">From UGX 250,000</div><button class="btn btn-green" onclick="bookWA('I want a Phone')">Order →</button></div></div>
+<div class="card"><div><h3>📺 TV 32 inch</h3><div class="price">From UGX 550,000</div><button class="btn btn-green" onclick="bookWA('I want a 32 inch TV')">Order →</button></div></div>
+<div class="card"><div><h3>☀️ Solar Kit</h3><div class="price">From UGX 350,000</div><button class="btn btn-green" onclick="bookWA('I want Solar Kit')">Order →</button></div></div>
+<div class="card"><div><h3>🧱 Cement Bag</h3><div class="price">Today Price on WhatsApp</div><button class="btn btn-green" onclick="bookWA('I want Cement')">Order →</button></div></div>
+<div class="card"><div><h3>🏠 Iron Sheet</h3><div class="price">From UGX 45,000</div><button class="btn btn-green" onclick="bookWA('I want Iron Sheets')">Order →</button></div></div>
+<div class="card"><div><h3>🎨 Paint 20L</h3><div class="price">From UGX 180,000</div><button class="btn btn-green" onclick="bookWA('I want Paint')">Order →</button></div></div>
+</div></div>
+
+<div id="services" class="page">
+<h2 class="section-title">🚚 Services</h2>
+<div class="grid">
+<div class="card"><div><h3>🚚 DELIVERY</h3><div class="price">Ruborogota • Isingiro • Mbarara</div><p>Same-day delivery for cement, iron sheets, tanks.</p><button class="btn btn-green" onclick="bookWA('I want Delivery')">Book →</button></div></div>
+<div class="card"><div><h3>☀️ SOLAR INSTALLATION</h3><div class="price">Free Site Visit in Ruborogota</div><p>We design + install solar for home, shop, school.</p><button class="btn btn-green" onclick="bookWA('I want Solar Installation')">Book →</button></div></div>
+<div class="card"><div><h3>⚡ HOUSE WIRING</h3><div class="price">Quote on Request</div><p>Full wiring, sockets, bulbs, breakers.</p><button class="btn btn-green" onclick="bookWA('I want House Wiring')">Book →</button></div></div>
+<div class="card"><div><h3>🏗️ BUILDING ESTIMATE</h3><div class="price">FREE Estimate</div><p>We calculate cement, iron sheets, timber & total cost.</p><button class="btn btn-green" onclick="bookWA('I want a FREE Building Estimate')">Get Estimate →</button></div></div>
+<div class="card"><div><h3>🔧 REPAIR</h3><div class="price">From UGX 20,000</div><p>Phone screens, charging, TV & electronics repair.</p><button class="btn btn-green" onclick="bookWA('I want Repair')">Book →</button></div></div>
+<div class="card"><div><h3>🏪 WHOLESALE / BULK</h3><div class="price">Special Wholesale Price</div><p>For shops, schools, churches & builders.</p><button class="btn btn-green" onclick="bookWA('I want Wholesale Price')">Ask →</button></div></div>
+</div></div>
+
+<div id="about" class="page">
+<h2 class="section-title">👑 About Masereka Alex</h2>
+<div class="about"><div><h3>MASEREKA ALEX — FOUNDER & OWNER • 📞 0753346889</h3><p><b>Masereka Electronics and Hardware</b> was started by <b>Masereka Alex</b> so people in <b>Ruborogota, Isingiro West</b> don't travel far to Mbarara to buy a genuine phone, solar, cement or iron sheet.</p><p>Today we are the <b>2-in-1 shop</b> — electronics + hardware, fair prices, genuine products, delivery to your door.</p><p><b>Our Promise:</b> If it's not genuine, we don't sell it.</p><button class="btn btn-green" onclick="bookWA('Hello Masereka Alex, I want to order')">💬 Talk To Masereka Alex</button></div></div>
+<div class="contact-box"><h3>📍 FIND US</h3><p><b>Ruborogota Trading Center, Isingiro West, Western Uganda</b><br>📞 0753346889<br>On the main road — look for MASEREKA ELECTRONICS & HARDWARE<br>Mon - Sat: 7:30AM - 7:30PM</p></div>
+</div>
+
+<div id="order" class="page">
+<h2 class="section-title">📝 Make An Order</h2><p class="sub">Fill this — it opens WhatsApp with your order ready to send to 0753346889</p>
+<div class="about"><div>
+<label>Your Name</label><input id="oName" placeholder="e.g. John, Isingiro">
+<label>What Do You Want?</label><select id="oCat"><option>Electronics - Phone / TV / Solar / Fridge</option><option>Hardware - Cement / Iron Sheets / Paint / Tools</option><option>Both Electronics + Hardware</option><option>Service - Delivery / Installation / Wiring / Estimate</option></select>
+<label>Product + Quantity</label><textarea id="oItem" rows="3" placeholder="e.g. 10 bags cement + 20 iron sheets"></textarea>
+<label>Your Location</label><input id="oLoc" placeholder="e.g. Ruborogota, Mbarara">
+<label>Your Phone</label><input id="oPhone" placeholder="e.g. 07XX XXX XXX">
+<button class="btn btn-green" style="width:100%" onclick="sendOrder()">📲 SEND ORDER ON WHATSAPP →</button>
+</div></div></div>
+
+<div id="contact" class="page">
+<h2 class="section-title">📞 Contact Us</h2>
+<div class="contact-box"><h3>MASEREKA ELECTRONICS & HARDWARE</h3><p>📍 Ruborogota Trading Center, Isingiro West, Western Uganda<br>👑 Owner: Masereka Alex<br>📞 Call / WhatsApp: 0753346889<br>🕐 Mon-Sat 7:30AM - 7:30PM<br><br><button class="btn btn-green" onclick="bookWA('Hello Masereka Electronics and Hardware')">💬 WHATSAPP US NOW</button><br><button class="btn btn-white" onclick="showPage('order',document.querySelectorAll('nav button')[6])">📝 MAKE AN ORDER</button></p></div>
+<div class="about"><div><h3>📍 How To Find Us On Google</h3><p>Search Google: <b>Masereka Electronics and Hardware Ruborogota</b><br>We are in Ruborogota Trading Center, on the main road, Isingiro West.</p></div></div>
+</div>
+
+<a class="float-wa" href="#" onclick="bookWA('Hello Masereka Electronics and Hardware, I want to order');return false">💬 WhatsApp Us</a>
+<footer><h2>MASEREKA ELECTRONICS & HARDWARE</h2><p>Ruborogota Trading Center • Isingiro West • Western Uganda • By Masereka Alex • 📞 0753346889</p><p>Electronics • Hardware • Solar • Building Materials • Delivery</p><a href="#" onclick="showPage('home',document.querySelectorAll('nav button')[0]);return false">Home</a><a href="#" onclick="showPage('shop',document.querySelectorAll('nav button')[3]);return false">Shop</a><a href="#" onclick="showPage('order',document.querySelectorAll('nav button')[6]);return false">Order Now</a><a href="#" onclick="showPage('contact',document.querySelectorAll('nav button')[7]);return false">Contact</a><p style="margin-top:12px;font-size:12px">© 2026 Masereka Electronics and Hardware • Search Google: Masereka Electronics and Hardware Ruborogota</p></footer>
+<script>
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function bookWA(msg){window.open('https://wa.me/256753346889?text='+encodeURIComponent(msg),'_blank')}
+function sendOrder(){var n=document.getElementById('oName').value||'Customer';var c=document.getElementById('oCat').value;var i=document.getElementById('oItem').value||'Not specified';var l=document.getElementById('oLoc').value||'Ruborogota';var p=document.getElementById('oPhone').value||'';bookWA('NEW ORDER - Masereka Electronics & Hardware\nName: '+n+'\nCategory: '+c+'\nItem: '+i+'\nLocation: '+l+'\nMy Number: '+p)}
+function openPhoto(el){document.getElementById('lightboxImg').src=el.querySelector('img').src;document.getElementById('lightboxText').innerText=el.querySelector('p').innerText;document.getElementById('lightbox').style.display='flex'}
+function closePhoto(){document.getElementById('lightbox').style.display='none'}
+let slides=document.querySelectorAll('.slide'),dotsBox=document.getElementById('sliderDots'),cur=0;slides.forEach((s,i)=>{let d=document.createElement('span');d.className='dot'+(i===0?' active':'');d.onclick=()=>goSlide(i);dotsBox.appendChild(d)});function goSlide(i){slides[cur].classList.remove('active');document.querySelectorAll('.dot')[cur].classList.remove('active');cur=(i+slides.length)%slides.length;slides[cur].classList.add('active');document.querySelectorAll('.dot')[cur].classList.add('active')}function changeSlide(n){goSlide(cur+n)}setInterval(()=>changeSlide(1),5000);
+</script></body></html>
