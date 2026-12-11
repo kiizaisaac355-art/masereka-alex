@@ -77,6 +77,14 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 const auth = firebase.auth();
 </script>
+  <!-- Google Analytics - LIVE -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2GKYZT9NYC"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2GKYZT9NYC');
+</script>
 </head><body>
 <header><h1>M&J<span>ELECTRONICS & HARDWARE</span></h1><p>⚡ ELECTRONICS • 🔧 HARDWARE • RUBOROGOTA, ISINGIRO WEST 🇺🇬</p><p>📍 RUBOROGOTA TRADING CENTER • 📞 0700324856 • OPEN MON-SAT 7:30AM-9:30PM • SUN 8AM-9PM</p><span class="pill">✨ Genuine • Fair Prices • Fast Delivery✨</span></header>
 <nav>
@@ -286,9 +294,7 @@ const auth = firebase.auth();
 <script>
 // ===== CONFIG: PHONE EVERYWHERE =====
 const SHOP_PHONE="0700324856"; const SHOP_WA="256700324856";
-// ===== GOOGLE ANALYTICS PLACEHOLDER =====
-// For real Google Analytics: Replace GA-XXXX with your ID from analytics.google.com and uncomment:
-// console.log("Google Analytics - Add your GA ID here for sponsor report");
+
 // ===== DATABASE - Like Firebase/Supabase but using Browser Storage =====
 let defaultProducts=[
 {name:"Smartphones",cat:"electronics",price:250000,stock:15,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800",desc:"Samsung, Tecno, Infinix, Itel, Redmi."},
@@ -321,8 +327,20 @@ async function loadProductsFromFirebase(){
 function saveProducts(){} // now saved in Firebase, not phone
 function loadProducts(){ return defaultProducts; }
 
-function loadOrders(){try{return JSON.parse(localStorage.getItem('masereka_orders')||'[]')}catch(e){return[]}}
-function saveOrders(o){localStorage.setItem('masereka_orders',JSON.stringify(o))}
+let cachedOrders=[];
+async function loadOrders(){
+  try{
+    const snap=await db.collection("orders").orderBy("createdAt","desc").get();
+    cachedOrders=[]; snap.forEach(doc=>{let d=doc.data(); d._id=doc.id; cachedOrders.push(d);});
+  }catch(e){ cachedOrders=[]; }
+  return cachedOrders;
+}
+async function saveOrderToFirebase(order){
+  order.createdAt=Date.now();
+  let doc=await db.collection("orders").add(order);
+  order._id=doc.id; return order;
+}
+function saveOrders(o){ cachedOrders=o; }
 // ANALYTICS - Count Visits
 let visits=parseInt(localStorage.getItem('masereka_visits')||'0')+1;localStorage.setItem('masereka_visits',visits);
 function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id=='admin')renderAdmin()}
@@ -348,27 +366,27 @@ function addToCart(name,i){cart.push(name);document.getElementById('cartCount').
 function sendCart(){if(!cart.length){showToast('🛒 Cart empty. Tap Add to Cart first. Shop: 0700324856');return}bookWA('NEW CART ORDER - masereka - Shop 0700324856\nItems:\n- '+cart.join('\n- ')+'\nPlease confirm total + delivery');cart=[];document.getElementById('cartCount').innerText='0'}
 function showToast(msg){let t=document.getElementById('toast');t.innerHTML=msg+'<br><br><button class=\'btn btn-white\' onclick=\'document.getElementById("toast").style.display="none"\'>OK</button>';t.style.display='block';setTimeout(()=>{t.style.display='none'},5000)}
 // ORDER + DATABASE + STOCK REDUCE + TRACKING
-function sendOrder(){
+async function sendOrder(){
 let n=document.getElementById('oName').value||'Customer',c=document.getElementById('oCat').value,i=document.getElementById('oItem').value||'Not specified',l=document.getElementById('oLoc').value,p=document.getElementById('oPhone').value||'',pay=document.getElementById('oPay').value,tx=document.getElementById('oTx').value||'Cash / No Tx';
 if(!p){alert('Please enter your phone number so we can track your order + call you. Shop: 0700324856');return}
 let order={id:'maS-'+Date.now().toString().slice(-6),name:n,cat:c,item:i,loc:l,phone:p,pay:pay,tx:tx,status:'Received',date:new Date().toLocaleString()};
-let orders=loadOrders();orders.unshift(order);saveOrders(orders);
+await saveOrderToFirebase(order);
 // Reduce stock for matching product (simple: if product name in item, reduce by 1)
 products.forEach(pr=>{if(i.toLowerCase().includes(pr.name.toLowerCase().split(' ')[0])){if(pr.stock>0)pr.stock--}});
 (async()=>{ for(let p of products){ if(p._id){ try{ await db.collection("products").doc(p._id).set(p); }catch(e){} } } })();renderAll();
 bookWA('NEW ORDER - masereka - Shop 0700324856\nOrder ID: '+order.id+'\nName: '+n+'\nCategory: '+c+'\nItem: '+i+'\nLocation: '+l+'\nMy Number: '+p+'\nPayment: '+pay+'\nMoMo Tx ID: '+tx);
 showToast('🎉 Thank you, '+n+'!<br>Order ID: <b>'+order.id+'</b><br>Saved in Database + Sent to WhatsApp 0700324856.<br>TRACK it with your phone: '+p);
 }
-function trackOrder(){
-let ph=document.getElementById('trackPhone').value.trim();let orders=loadOrders().filter(o=>o.phone.includes(ph)||ph.includes(o.phone));
+async function trackOrder(){
+let ph=document.getElementById('trackPhone').value.trim();let orders=(await loadOrders()).filter(o=>o.phone.includes(ph)||ph.includes(o.phone));
 let box=document.getElementById('trackResult');
 if(!ph||!orders.length){box.innerHTML='<div class="trackbox"><b>❌ No order found for '+ph+'</b><br>Check number you used or call 0700324856</div>';return}
 box.innerHTML=orders.map(o=>'<div class="order-row"><b>Order '+o.id+'</b> • '+o.date+'<br>'+o.item+'<br>Location: '+o.loc+' • Payment: '+o.pay+' • Tx: '+o.tx+'<br><b>Status: '+o.status+'</b><br>'+(o.status=='Received'?'🟡 Received - We got it!':o.status=='Preparing'?'🔵 Preparing - Packing it!':o.status=='On The Way'?'🟣 On The Way - Rider coming!':'🟢 Delivered - Enjoy!')+'<br><small>Questions? Call 0700324856</small></div>').join('');
 }
-function confirmPayment(){
+async function confirmPayment(){
 let tx=document.getElementById('payTx').value,n=document.getElementById('payName').value||'Customer',amt=document.getElementById('payAmt').value||'';
 if(!tx){alert('Please paste Transaction ID from MoMo SMS. Shop: 0700324856');return}
-let orders=loadOrders();orders.unshift({id:'PAY-'+Date.now().toString().slice(-6),name:n,cat:'Payment',item:'MoMo Payment - Amount: '+amt,loc:'Ruborogota',phone:'0700324856',pay:'MoMo',tx:tx,status:'Received',date:new Date().toLocaleString()});saveOrders(orders);
+await saveOrderToFirebase({id:'PAY-'+Date.now().toString().slice(-6),name:n,cat:'Payment',item:'MoMo Payment - Amount: '+amt,loc:'Ruborogota',phone:'0700324856',pay:'MoMo',tx:tx,status:'Received',date:new Date().toLocaleString()});
 bookWA('PAYMENT CONFIRmaTION - masereka - Shop 0700324856\nName: '+n+'\nAmount: '+amt+'\nMoMo Tx ID: '+tx);
 document.getElementById('payResult').innerHTML='<div class="trackbox">✅ <b>Thank you '+n+'!</b><br>Payment Tx <b>'+tx+'</b> sent to 0700324856 for verification.<br>We will confirm on WhatsApp + update your order.</div>';
 }
@@ -384,12 +402,13 @@ async function adminLogin(){
     renderAdmin(); showToast('✅ Welcome Admin - Firebase Login OK');
   }catch(e){ alert('Login failed: '+e.message); }
 }
-function renderAdmin(){
+async function renderAdmin(){
+await loadOrders();
 document.getElementById('statVisits').innerText=visits;
-document.getElementById('statOrders').innerText=loadOrders().length;
+document.getElementById('statOrders').innerText=cachedOrders.length;
 document.getElementById('statProducts').innerText=products.length;
 document.getElementById('adminProducts').innerHTML=products.map((p,i)=>'<div class="order-row"><b>'+p.name+'</b> - '+p.cat+'<br>Price: <input id="pr'+i+'" value="'+p.price+'" style="width:120px"> Stock: <input id="st'+i+'" value="'+p.stock+'" style="width:80px"><br>Image Link: <input id="img'+i+'" value="'+p.img+'" style="width:100%" placeholder="Paste new photo name e.g. ma-(2).jpg"> <button class="btn btn-blue" onclick="updateProduct('+i+')">Save</button> <button class="btn" onclick="deleteProduct('+i+')">Delete</button></div>').join('');
-let ords=loadOrders();
+let ords=cachedOrders;
 document.getElementById('adminOrders').innerHTML=ords.length?ords.map((o,idx)=>'<div class="order-row"><b>'+o.id+'</b> - '+o.name+' ('+o.phone+')<br>'+o.item+' | '+o.loc+' | '+o.pay+' | Tx: '+o.tx+'<br>Status: <select id="os'+idx+'" onchange="updateStatus('+idx+',this.value)"><option '+(o.status=='Received'?'selected':'')+'>Received</option><option '+(o.status=='Preparing'?'selected':'')+'>Preparing</option><option '+(o.status=='On The Way'?'selected':'')+'>On The Way</option><option '+(o.status=='Delivered'?'selected':'')+'>Delivered</option></select> • '+o.date+'</div>').join(''):'<p>No orders yet. Orders will appear here + in WhatsApp 0700324856</p>';
 }
 async function addProduct(){
@@ -423,8 +442,18 @@ async function deleteProduct(i){
     products.splice(i,1);renderAll();renderAdmin();
   }
 }
-function updateStatus(idx,val){let o=loadOrders();o[idx].status=val;saveOrders(o);renderAdmin();showToast('✅ Order '+o[idx].id+' now: '+val+' - Customer can see it on TRACK page')}
-function clearAllOrders(){if(confirm('Clear all orders?')){saveOrders([]);renderAdmin()}}
+async function updateStatus(idx,val){
+  let o=await loadOrders(); o[idx].status=val;
+  if(o[idx]._id){ await db.collection("orders").doc(o[idx]._id).set(o[idx]); }
+  renderAdmin(); showToast('✅ Order '+o[idx].id+' now: '+val);
+}
+async function clearAllOrders(){
+  if(confirm('Clear all orders?')){
+    let snap=await db.collection("orders").get();
+    for(let doc of snap.docs){ await db.collection("orders").doc(doc.id).delete(); }
+    renderAdmin();
+  }
+}
 // SECRET ADMIN - Customers will never see it
 // Owner opens Admin by typing ?admin=1 at end of link
 // Example: https://yourshop.vercel.app/?admin=1
