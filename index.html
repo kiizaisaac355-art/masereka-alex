@@ -320,7 +320,7 @@ async function loadProductsFromFirebase(){
 }
 function saveProducts(){} // now saved in Firebase, not phone
 function loadProducts(){ return defaultProducts; }
-let products = defaultProducts;
+
 function loadOrders(){try{return JSON.parse(localStorage.getItem('masereka_orders')||'[]')}catch(e){return[]}}
 function saveOrders(o){localStorage.setItem('masereka_orders',JSON.stringify(o))}
 // ANALYTICS - Count Visits
@@ -372,8 +372,17 @@ let orders=loadOrders();orders.unshift({id:'PAY-'+Date.now().toString().slice(-6
 bookWA('PAYMENT CONFIRmaTION - masereka - Shop 0700324856\nName: '+n+'\nAmount: '+amt+'\nMoMo Tx ID: '+tx);
 document.getElementById('payResult').innerHTML='<div class="trackbox">✅ <b>Thank you '+n+'!</b><br>Payment Tx <b>'+tx+'</b> sent to 0700324856 for verification.<br>We will confirm on WhatsApp + update your order.</div>';
 }
-// ADMIN
-function adminLogin(){if(document.getElementById('adminPass').value=='masereka123'){document.getElementById('adminLoginBox').style.display='none';document.getElementById('adminPanel').style.display='block';renderAdmin();showToast('✅ Welcome Owner masereka Alex - 0700324856')}else{alert('Wrong password. Call 0700324856 if you forgot.')}}
+// ADMINasync function adminLogin(){
+  let pass=document.getElementById('adminPass').value;
+  let email=prompt("Admin Email:","admin@mjshop.com");
+  if(!email) return;
+  try{
+    await auth.signInWithEmailAndPassword(email,pass);
+    document.getElementById('adminLoginBox').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+    renderAdmin(); showToast('✅ Welcome Admin - Firebase Login OK');
+  }catch(e){ alert('Login failed: '+e.message); }
+}{document.getElementById('adminLoginBox').style.display='none';document.getElementById('adminPanel').style.display='block';renderAdmin();showToast('✅ Welcome Owner masereka Alex - 0700324856')}else{alert('Wrong password. Call 0700324856 if you forgot.')}}
 function renderAdmin(){
 document.getElementById('statVisits').innerText=visits;
 document.getElementById('statOrders').innerText=loadOrders().length;
@@ -396,8 +405,23 @@ async function addProduct(){
   }catch(e){alert('Firebase error: '+e.message);return}
   products.push(newP);renderAll();renderAdmin();showToast('✅ Product Added: '+n)
 }
-function updateProduct(i){products[i].price=parseInt(document.getElementById('pr'+i).value||'0');products[i].stock=parseInt(document.getElementById('st'+i).value||'0');products[i].img=document.getElementById('img'+i).value||products[i].img;saveProducts();renderAll();renderAdmin();showToast('✅ Updated: '+products[i].name+' - New photo saved!')}
-function deleteProduct(i){if(confirm('Delete '+products[i].name+'?')){products.splice(i,1);saveProducts();renderAll();renderAdmin()}}
+async function updateProduct(i){
+  products[i].price=parseInt(document.getElementById('pr'+i).value||'0');
+  products[i].stock=parseInt(document.getElementById('st'+i).value||'0');
+  products[i].img=document.getElementById('img'+i).value||products[i].img;
+  try{
+    if(products[i]._id){ await db.collection("products").doc(products[i]._id).set(products[i]); }
+  }catch(e){ alert('Update failed: '+e.message); return; }
+  renderAll();renderAdmin();showToast('✅ Updated: '+products[i].name);
+}
+async function deleteProduct(i){
+  if(confirm('Delete '+products[i].name+'?')){
+    try{
+      if(products[i]._id){ await db.collection("products").doc(products[i]._id).delete(); }
+    }catch(e){ alert('Delete failed: '+e.message); return; }
+    products.splice(i,1);renderAll();renderAdmin();
+  }
+}
 function updateStatus(idx,val){let o=loadOrders();o[idx].status=val;saveOrders(o);renderAdmin();showToast('✅ Order '+o[idx].id+' now: '+val+' - Customer can see it on TRACK page')}
 function clearAllOrders(){if(confirm('Clear all orders?')){saveOrders([]);renderAdmin()}}
 // SECRET ADMIN - Customers will never see it
@@ -412,4 +436,6 @@ document.addEventListener('keydown', (e)=>{
     showPage('admin');
   }
 });
+  // START FIREBASE LOAD
+loadProductsFromFirebase();
 </script></body></html>
