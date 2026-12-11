@@ -355,7 +355,7 @@ let order={id:'maS-'+Date.now().toString().slice(-6),name:n,cat:c,item:i,loc:l,p
 let orders=loadOrders();orders.unshift(order);saveOrders(orders);
 // Reduce stock for matching product (simple: if product name in item, reduce by 1)
 products.forEach(pr=>{if(i.toLowerCase().includes(pr.name.toLowerCase().split(' ')[0])){if(pr.stock>0)pr.stock--}});
-saveProducts();renderAll();
+(async()=>{ for(let p of products){ if(p._id){ try{ await db.collection("products").doc(p._id).set(p); }catch(e){} } } })();renderAll();
 bookWA('NEW ORDER - masereka - Shop 0700324856\nOrder ID: '+order.id+'\nName: '+n+'\nCategory: '+c+'\nItem: '+i+'\nLocation: '+l+'\nMy Number: '+p+'\nPayment: '+pay+'\nMoMo Tx ID: '+tx);
 showToast('🎉 Thank you, '+n+'!<br>Order ID: <b>'+order.id+'</b><br>Saved in Database + Sent to WhatsApp 0700324856.<br>TRACK it with your phone: '+p);
 }
@@ -382,7 +382,18 @@ document.getElementById('payResult').innerHTML='<div class="trackbox">✅ <b>Tha
     document.getElementById('adminPanel').style.display='block';
     renderAdmin(); showToast('✅ Welcome Admin - Firebase Login OK');
   }catch(e){ alert('Login failed: '+e.message); }
-}{document.getElementById('adminLoginBox').style.display='none';document.getElementById('adminPanel').style.display='block';renderAdmin();showToast('✅ Welcome Owner masereka Alex - 0700324856')}else{alert('Wrong password. Call 0700324856 if you forgot.')}}
+// ADMIN
+async function adminLogin(){
+  let pass=document.getElementById('adminPass').value;
+  let email=prompt("Admin Email:","admin@mjshop.com");
+  if(!email) return;
+  try{
+    await auth.signInWithEmailAndPassword(email,pass);
+    document.getElementById('adminLoginBox').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+    renderAdmin(); showToast('✅ Welcome Admin - Firebase Login OK');
+  }catch(e){ alert('Login failed: '+e.message); }
+}
 function renderAdmin(){
 document.getElementById('statVisits').innerText=visits;
 document.getElementById('statOrders').innerText=loadOrders().length;
