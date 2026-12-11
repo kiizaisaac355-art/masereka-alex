@@ -58,7 +58,26 @@ table{width:100%;border-collapse:collapse}td,th{border:1px solid #eee;padding:8p
   }
 }
 @media(max-width:600px){body{padding-top:210px}nav{top:138px}header h1{font-size:22px}.slider{height:230px}}
-</style></head><body>
+</style>
+  <!-- FIREBASE - M&J SHOP - PHOTO NAMES NOT CHANGED -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDu1cPDaGoLhPhOiocnTPyioYsWCiXsU1g",
+  authDomain: "mj-business-website.firebaseapp.com",
+  projectId: "mj-business-website",
+  storageBucket: "mj-business-website.firebasestorage.app",
+  messagingSenderId: "831321476523",
+  appId: "1:831321476523:web:0c3730fa839842bb4856ee",
+  measurementId: "G-2GKYZT9NYC"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const auth = firebase.auth();
+</script>
+</head><body>
 <header><h1>M&J<span>ELECTRONICS & HARDWARE</span></h1><p>⚡ ELECTRONICS • 🔧 HARDWARE • RUBOROGOTA, ISINGIRO WEST 🇺🇬</p><p>📍 RUBOROGOTA TRADING CENTER • 📞 0700324856 • OPEN MON-SAT 7:30AM-9:30PM • SUN 8AM-9PM</p><span class="pill">✨ Genuine • Fair Prices • Fast Delivery✨</span></header>
 <nav>
 <button class="active" onclick="showPage('home',this)">🏠 HOME</button>
@@ -285,9 +304,23 @@ let defaultProducts=[
 {name:"Electricals / Wiring",cat:"hardware",price:5000,stock:120,img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800",desc:"Cables, bulbs, sockets, switches, breakers."},
 {name:"Paint 20L",cat:"shop",price:180000,stock:20,img:"https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=800",desc:"Paint 20L - All colours."}
 ];
-function loadProducts(){try{let s=localStorage.getItem('masereka_products');if(s)return JSON.parse(s)}catch(e){}return defaultProducts}
-function saveProducts(){localStorage.setItem('masereka_products',JSON.stringify(products))}
-let products=loadProducts();
+let products = [];
+async function loadProductsFromFirebase(){
+  try{
+    const snap = await db.collection("products").get();
+    if(snap.empty){
+      products = defaultProducts;
+      for(let p of products){ let d = await db.collection("products").add(p); p._id = d.id; }
+    } else {
+      products = [];
+      snap.forEach(doc=>{ let d = doc.data(); d._id = doc.id; products.push(d); });
+    }
+  }catch(e){ products = defaultProducts; }
+  renderAll(); renderAdmin();
+}
+function saveProducts(){} // now saved in Firebase, not phone
+function loadProducts(){ return defaultProducts; }
+let products = defaultProducts;
 function loadOrders(){try{return JSON.parse(localStorage.getItem('masereka_orders')||'[]')}catch(e){return[]}}
 function saveOrders(o){localStorage.setItem('masereka_orders',JSON.stringify(o))}
 // ANALYTICS - Count Visits
@@ -349,7 +382,20 @@ document.getElementById('adminProducts').innerHTML=products.map((p,i)=>'<div cla
 let ords=loadOrders();
 document.getElementById('adminOrders').innerHTML=ords.length?ords.map((o,idx)=>'<div class="order-row"><b>'+o.id+'</b> - '+o.name+' ('+o.phone+')<br>'+o.item+' | '+o.loc+' | '+o.pay+' | Tx: '+o.tx+'<br>Status: <select id="os'+idx+'" onchange="updateStatus('+idx+',this.value)"><option '+(o.status=='Received'?'selected':'')+'>Received</option><option '+(o.status=='Preparing'?'selected':'')+'>Preparing</option><option '+(o.status=='On The Way'?'selected':'')+'>On The Way</option><option '+(o.status=='Delivered'?'selected':'')+'>Delivered</option></select> • '+o.date+'</div>').join(''):'<p>No orders yet. Orders will appear here + in WhatsApp 0700324856</p>';
 }
-function addProduct(){let n=document.getElementById('newName').value,cat=document.getElementById('newCat').value,pr=parseInt(document.getElementById('newPrice').value||'0'),st=parseInt(document.getElementById('newStock').value||'0'),img=document.getElementById('newImg').value||'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=800';if(!n){alert('Enter product name');return}products.push({name:n,cat:cat,price:pr,stock:st,img:img,desc:'New product - Call 0700324856 for details'});saveProducts();renderAll();renderAdmin();showToast('✅ Product Added: '+n)}
+async function addProduct(){
+  let n=document.getElementById('newName').value;
+  let cat=document.getElementById('newCat').value;
+  let pr=parseInt(document.getElementById('newPrice').value||'0');
+  let st=parseInt(document.getElementById('newStock').value||'0');
+  let img=document.getElementById('newImg').value || 'mj-(1).jpg';
+  if(!n){alert('Enter product name');return}
+  let newP={name:n,cat:cat,price:pr,stock:st,img:img,desc:'New product - Call 0700324856 for details'};
+  try{
+    let doc=await db.collection("products").add(newP);
+    newP._id=doc.id;
+  }catch(e){alert('Firebase error: '+e.message);return}
+  products.push(newP);renderAll();renderAdmin();showToast('✅ Product Added: '+n)
+}
 function updateProduct(i){products[i].price=parseInt(document.getElementById('pr'+i).value||'0');products[i].stock=parseInt(document.getElementById('st'+i).value||'0');products[i].img=document.getElementById('img'+i).value||products[i].img;saveProducts();renderAll();renderAdmin();showToast('✅ Updated: '+products[i].name+' - New photo saved!')}
 function deleteProduct(i){if(confirm('Delete '+products[i].name+'?')){products.splice(i,1);saveProducts();renderAll();renderAdmin()}}
 function updateStatus(idx,val){let o=loadOrders();o[idx].status=val;saveOrders(o);renderAdmin();showToast('✅ Order '+o[idx].id+' now: '+val+' - Customer can see it on TRACK page')}
