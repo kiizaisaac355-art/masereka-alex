@@ -372,16 +372,6 @@ let orders=loadOrders();orders.unshift({id:'PAY-'+Date.now().toString().slice(-6
 bookWA('PAYMENT CONFIRmaTION - masereka - Shop 0700324856\nName: '+n+'\nAmount: '+amt+'\nMoMo Tx ID: '+tx);
 document.getElementById('payResult').innerHTML='<div class="trackbox">✅ <b>Thank you '+n+'!</b><br>Payment Tx <b>'+tx+'</b> sent to 0700324856 for verification.<br>We will confirm on WhatsApp + update your order.</div>';
 }
-// ADMINasync function adminLogin(){
-  let pass=document.getElementById('adminPass').value;
-  let email=prompt("Admin Email:","admin@mjshop.com");
-  if(!email) return;
-  try{
-    await auth.signInWithEmailAndPassword(email,pass);
-    document.getElementById('adminLoginBox').style.display='none';
-    document.getElementById('adminPanel').style.display='block';
-    renderAdmin(); showToast('✅ Welcome Admin - Firebase Login OK');
-  }catch(e){ alert('Login failed: '+e.message); }
 // ADMIN
 async function adminLogin(){
   let pass=document.getElementById('adminPass').value;
