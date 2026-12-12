@@ -59,41 +59,40 @@ table{width:100%;border-collapse:collapse}td,th{border:1px solid #eee;padding:8p
 }
 @media(max-width:600px){body{padding-top:210px}nav{top:138px}header h1{font-size:22px}.slider{height:230px}}
 </style>
-  <style>
-/* FIX HEADER OVERLAP */
-header, .header, .top-header, .hero-top {
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  overflow: visible !important;
-  padding-bottom: 10px !important;
+<style>
+/* FIX HEADER - PHONE ONLY */
+@media (max-width: 768px){
+  header, .header, .top-header, .hero-top {
+    position: relative !important;
+    overflow: visible !important;
+    padding-bottom: 10px !important;
+  }
+  header h1, .header h1, h1 {
+    background: transparent !important;
+    display: block !important;
+    width: 100% !important;
+    font-size: 28px !important;
+    line-height: 1.1 !important;
+    text-align: center !important;
+    margin: 0 !important;
+    padding: 5px 10px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+  header h1 span, .header h1 span {
+    background: transparent !important;
+    display: inline !important;
+  }
+  nav, .nav, .menu {
+    position: relative !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 8px 5px !important;
+  }
+  body { padding-top: 0 !important; }
 }
-header h1, .header h1, h1 {
-  background: transparent !important;
-  display: block !important;
-  width: 100% !important;
-  font-size: 28px !important;
-  line-height: 1.1 !important;
-  text-align: center !important;
-  margin: 0 !important;
-  padding: 5px 10px !important;
-  white-space: normal !important;
-  word-break: break-word !important;
-}
-header h1 span, .header h1 span {
-  background: transparent !important;
-  display: inline !important;
-}
-nav, .nav, .menu {
-  position: relative !important;
-  top: auto !important;
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  padding: 8px 5px !important;
-}
-body { padding-top: 0 !important; }
 </style>
   <!-- FIREBASE - M&J SHOP - PHOTO NAMES NOT CHANGED -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
