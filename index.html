@@ -433,7 +433,7 @@ document.getElementById('payResult').innerHTML='<div class="trackbox">✅ <b>Tha
 // ADMIN
 async function adminLogin(){
   let pass=document.getElementById('adminPass').value;
-  let email=prompt("Admin Email:","admin@mjshop.com");
+  let email=prompt("Admin Email:","kiizaisaac216@gmail.com");
   if(!email) return;
   try{
     await auth.signInWithEmailAndPassword(email,pass);
@@ -444,7 +444,7 @@ async function adminLogin(){
 }
 async function renderAdmin(){
 await loadOrders();
-document.getElementById('statVisits').innerText=visits;
+if(visits>0) document.getElementById('statVisits').innerText=visits;
 document.getElementById('statOrders').innerText=cachedOrders.length;
 document.getElementById('statProducts').innerText=products.length;
 document.getElementById('adminProducts').innerHTML = products.map((p,i)=>'<div class="order-row">Name: <input id="nm'+i+'" value="'+p.name+'" style="width:100%;font-weight:bold"><br>Category: '+p.cat+'<br>Price: <input id="pr'+i+'" value="'+p.price+'" style="width:120px"> Stock: <input id="st'+i+'" value="'+p.stock+'" style="width:80px"><br>Image Link: <input id="img'+i+'" value="'+p.img+'" style="width:100%" placeholder="Paste new photo link"> <button class="btn btn-blue" onclick="updateProduct('+i+')">Save</button> <button class="btn" onclick="deleteProduct('+i+')">Delete</button></div>').join('');
